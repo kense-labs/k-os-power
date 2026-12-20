@@ -1,0 +1,8 @@
+{
+  "scope": "系统休眠与电源状态机，支持唤醒/睡眠/休眠切换，存在活跃电源抑制锁（inhibitor）时阻断非强制休眠。",
+  "domain": "当前态、目标电源事件、抑制锁计数与强制标志共 48 组电源切换验证。",
+  "mutant": [
+    "    if target_event != 1 && p.inhibitors > 0 && !force {",
+    "    if target_event != 1 && p.inhibitors > 0 {"
+  ]
+}
