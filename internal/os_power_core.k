@@ -1,4 +1,4 @@
-namespace core;
+namespace os_power_core;
 
 import std;
 

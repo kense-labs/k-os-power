@@ -1,7 +1,7 @@
 namespace os_power;
 
 import std;
-import .internal.core;
+import .internal.os_power_core;
 
 struct PowerManager {
     supported:   bool = true,
@@ -23,7 +23,7 @@ fn power_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn power_event(p: PowerManager&, target_event: i64, force: bool) -> PowerReply {
-    if !p.supported || !core::valid_power_mode(target_event) {
+    if !p.supported || !os_power_core::valid_power_mode(target_event) {
         return PowerReply { ok: false, rc: 1, mode_after: p.mode };
     }
     if target_event != 1 && p.inhibitors > 0 && !force {
