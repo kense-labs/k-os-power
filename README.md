@@ -1,6 +1,6 @@
 # k-os-power
 
-K1066 · 休眠事件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1066 · 休眠事件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 系统休眠与电源状态机，支持唤醒/睡眠/休眠切换，存在活跃电源抑制锁（inhibitor）时阻断非强制休眠。
 
@@ -11,7 +11,7 @@ K1066 · 休眠事件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import os_power;`：
 
 ```sh
-k add kense-labs/k-os-power --version "^0.1.0"
+k add kense-labs/k-os-power --version "^0.1.1"
 k lock
 k audit
 ```
