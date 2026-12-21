@@ -16,13 +16,13 @@ struct PowerReply {
     mode_after: i64  = 1,
 }
 
-fn power_diagnostic(rc: i64) -> const u8[:] {
+inline fn power_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "power management service unavailable or invalid mode"; }
     return "sleep blocked by active power inhibitor";
 }
 
-fn power_event(p: PowerManager&, target_event: i64, force: bool) -> PowerReply {
+inline fn power_event(p: PowerManager&, target_event: i64, force: bool) -> PowerReply {
     if !p.supported || !os_power_core::valid_power_mode(target_event) {
         return PowerReply { ok: false, rc: 1, mode_after: p.mode };
     }
